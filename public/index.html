@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Poker Tournament Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Multi-site poker schedule</p>
+          <h1>Professional tournament tracking across every poker site you follow.</h1>
+          <p class="hero-text">
+            Monitor guarantees, buy-ins, formats, speed, and schedule quality in one streamlined
+            workspace built for fast tournament review.
+          </p>
+        </div>
+        <div class="hero-panel">
+          <div class="hero-stat">
+            <span id="live-count">0</span>
+            <label>Events loaded</label>
+          </div>
+          <div class="hero-stat">
+            <span id="sites-count">0</span>
+            <label>Supported sites</label>
+          </div>
+          <div class="hero-stat">
+            <span id="live-source-count">0</span>
+            <label>Live-source events</label>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-stack">
+        <section class="filters-card top-filters">
+          <div class="section-heading">
+            <div>
+              <h2>Filters</h2>
+              <p class="section-subtitle">No buy-in cap is applied unless you set one.</p>
+            </div>
+            <button id="reset-filters" class="ghost-button" type="button">Reset</button>
+          </div>
+
+          <div class="filter-grid">
+            <label class="field field-wide">
+              <span>Search</span>
+              <input id="search-input" type="search" placeholder="Tournament or site" />
+            </label>
+
+            <label class="field">
+              <span>Site</span>
+              <div id="site-filter" class="chip-group" aria-label="Site filters"></div>
+              <small class="field-hint">Click to select. Click again to unselect. None selected shows all.</small>
+            </label>
+
+            <label class="field">
+              <span>Game</span>
+              <div id="game-filter" class="chip-group" aria-label="Game filters"></div>
+              <small class="field-hint">Click to select. Click again to unselect. None selected shows all.</small>
+            </label>
+
+            <label class="field">
+              <span>Day</span>
+              <div id="day-filter" class="chip-group" aria-label="Day filters"></div>
+              <small class="field-hint">Click to select. Click again to unselect. None selected shows all.</small>
+            </label>
+
+            <label class="field">
+              <span>Speed</span>
+              <div id="speed-filter" class="chip-group" aria-label="Speed filters"></div>
+              <small class="field-hint">Click to select. Click again to unselect. None selected shows all.</small>
+            </label>
+
+            <label class="field">
+              <span>Format</span>
+              <div id="format-filter" class="chip-group" aria-label="Format filters"></div>
+              <small class="field-hint">Click to select. Click again to unselect. None selected shows all.</small>
+            </label>
+
+            <label class="field">
+              <span>Buy-in tier</span>
+              <div id="buyin-tier-filter" class="chip-group" aria-label="Buy-in tier filters"></div>
+              <small class="field-hint">Click to select. Click again to unselect. None selected shows all.</small>
+            </label>
+
+            <label class="field">
+              <span>Max buy-in</span>
+              <input id="buyin-cap-input" type="number" min="0" step="1" placeholder="No cap" />
+            </label>
+
+            <label class="field">
+              <span>Min guarantee</span>
+              <input id="guarantee-min-input" type="number" min="0" step="100" placeholder="Any" />
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <label class="checkbox">
+              <input id="overlay-filter" type="checkbox" />
+              <span>Overlay only</span>
+            </label>
+
+            <label class="checkbox">
+              <input id="guaranteed-only-filter" type="checkbox" />
+              <span>Guaranteed events only</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="results-panel">
+          <div class="summary-grid" id="summary-grid"></div>
+          <div class="table-card">
+            <div class="section-heading">
+              <h2>Upcoming tournaments</h2>
+              <p id="results-meta">Loading...</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <button class="sort-button" type="button" data-sort-key="start">
+                        <span>Start</span>
+                        <span class="sort-arrow" id="sort-arrow-start">↑</span>
+                      </button>
+                    </th>
+                    <th>Site</th>
+                    <th>Tournament</th>
+                    <th>
+                      <button class="sort-button" type="button" data-sort-key="buyin">
+                        <span>Buy-in</span>
+                        <span class="sort-arrow" id="sort-arrow-buyin">↕</span>
+                      </button>
+                    </th>
+                    <th>
+                      <button class="sort-button" type="button" data-sort-key="guarantee">
+                        <span>Guarantee</span>
+                        <span class="sort-arrow" id="sort-arrow-guarantee">↕</span>
+                      </button>
+                    </th>
+                    <th>Entries</th>
+                    <th>Game</th>
+                    <th>Speed</th>
+                    <th>Format</th>
+                    <th>Source</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody id="results-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
